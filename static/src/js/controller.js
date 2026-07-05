@@ -177,6 +177,7 @@ publicWidget.registry.gpsmapMirror = publicWidget.Widget.extend({
         var marcador = markerMap(this.obj_map, posicion, icon);
         this.fn_localizaciones(marcador, vehicle);
         */
+       fn_localizaciones(marcador, vehicle);
     },
     status_device: function(obj)
     {
@@ -230,6 +231,8 @@ publicWidget.registry.gpsmapMirror = publicWidget.Widget.extend({
     },       
     del_locations: function ()
     {
+        fn_del_locations();
+        /*
         var idvehicle;
         var iposiciones;
         if(_.size(this.localizaciones)>0)
@@ -247,9 +250,12 @@ publicWidget.registry.gpsmapMirror = publicWidget.Widget.extend({
                 }
             }
         }
+        */
     },   
     fn_localizaciones: function(position, vehiculo)
     {
+        fn_localizaciones();    
+        /*
         var ivehiculo = vehiculo["idv"];
         if(this.localizaciones[ivehiculo]  ==  undefined)
         {
@@ -261,6 +267,7 @@ publicWidget.registry.gpsmapMirror = publicWidget.Widget.extend({
             this.localizaciones[ivehiculo].unshift(position);
             if(vehiculo["se"] != "simulator")     this.vehicle_data[ivehiculo].unshift(vehiculo)
         }
+        */
     },     
 });
 
